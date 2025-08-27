@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spam Email Classifier</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Spam Email Classifier</h1>
+        <form action="/predict" method="POST">
+            <textarea name="message" rows="6" placeholder="Enter your email message here">{{ user_input if user_input else '' }}</textarea><br><br>
+            <button type="submit">Check</button>
+        </form>
+        {% if prediction %}
+            <h2>Result: {{ prediction }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
